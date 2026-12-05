@@ -1,3 +1,3 @@
-# For CUDA-enabled torch installation, see INSTRUCTIONS.md section 1.
+# For a CUDA-enabled torch build, see the CUDA note in this folder's README.md.
 torch
 numpy

@@ -26,11 +26,26 @@ Keep `requirements.txt` minimal with `torch` and `numpy` unpinned so users can i
 
 ## Verification
 
-Verified third-party imports statically across all 42 files on `main`; fresh-venv `pip install -r` check is pending a local Python environment run.
+1. Fresh-venv install of the core file. From the repository root (PowerShell shown; on Linux or macOS use `.venv-lab-check/bin/python`):
+
+   ```
+   python -m venv .venv-lab-check
+   .venv-lab-check\Scripts\python -m pip install -r experiments/tiny_language_lab/requirements.txt
+   .venv-lab-check\Scripts\python -c "import torch, numpy; print(torch.__version__, numpy.__version__)"
+   ```
+
+   Both commands should exit 0. Result on 2026-12-05: Windows 11 (10.0.26300), Python 3.12.10, torch 2.15.0+cpu, numpy 2.5.5, both exit 0. `torch` is unpinned, so a fresh install takes the latest PyPI release (CPU-only on Windows) rather than the `2.12.1+cu126` named in `INSTRUCTIONS.md`; the lab README's CUDA note covers a CUDA build.
+
+2. Import coverage. List the top-level names imported in the 42 files:
+
+   ```
+   grep -rhoE "^\s*(import|from) [A-Za-z_]+" --include='*.py' experiments/tiny_language_lab/*.py docs/release/stage61-flagship | awk '{print $2}' | sort -u
+   ```
+
+   Drop standard-library modules, sibling modules of the lab, and stray words picked up from docstrings. At `e171e055` the remaining names are exactly `torch`, `numpy`, `matplotlib`, `safetensors`, `huggingface_hub`, `gradio`, `onnx` and `onnxruntime`, each of which is in `requirements.txt` or `requirements-extras.txt`. `onnxscript` is not imported directly; `torch.onnx.export` needs it on torch 2.12 and later, where the dynamo exporter is the default.
 
 ## Related Docs
 
 - `INSTRUCTIONS.md`
 - `experiments/tiny_language_lab/README.md`
 - `docs/release/stage61-flagship/space/requirements.txt`
-- 
