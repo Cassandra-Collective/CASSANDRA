@@ -1,0 +1,8 @@
+-r requirements.txt
+matplotlib
+safetensors
+huggingface_hub
+gradio
+onnx
+onnxruntime
+onnxscript

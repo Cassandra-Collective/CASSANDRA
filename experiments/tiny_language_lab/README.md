@@ -9,6 +9,14 @@ transformer. The bigram model is intentionally small: the whole parameter surfac
 is a `vocab_size x vocab_size` matrix, which makes it possible to compare three
 ways of forming the same parameters.
 
+## Requirements
+
+- Core dependencies (`torch`, `numpy`):
+  `pip install -r experiments/tiny_language_lab/requirements.txt`
+- Optional dependencies (figures, Hugging Face release, Gradio playground, ONNX export):
+  `pip install -r experiments/tiny_language_lab/requirements-extras.txt`
+- CUDA note: `requirements.txt` installs `torch` from PyPI. To use a CUDA-enabled `torch` build, install `torch` via the PyTorch CUDA wheel index (for example, `pip install torch --index-url https://download.pytorch.org/whl/cu126`).
+
 ## Bigram methods
 
 - `count` constructs logits from smoothed bigram counts. This is the no-gradient baseline.
